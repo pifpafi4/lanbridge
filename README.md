@@ -10,12 +10,12 @@ Russian description below.
 > Status: **phase 1 (beta)** — the raw-frame layer, the ARP/NDP spoof engine,
 > the dual-stack VPN relay (userland IPv4 and IPv6 TCP/UDP stack → SOCKS5 of a
 > local VPN client or of the embedded sing-box client started from a `vless://`
-> link), DNS interception and the CLI work on Windows (tested live: a OnePlus
-> phone browsed through v2rayN, saw the proxy's exit IP, its Instagram traffic
-> over IPv6 was relayed too, and the embedded sing-box client connected to a
-> REALITY VLESS server) and are cross-compiled for macOS and Linux (not yet run
-> there). `-mode forward` keeps the phase-0 L2 forwarding for a quick
-> connectivity check without a VPN.
+> link), DNS interception and the CLI work on **Windows** (tested live: a
+> OnePlus phone browsed through v2rayN, saw the proxy's exit IP, its Instagram
+> traffic over IPv6 was relayed too, and the embedded sing-box client connected
+> to a REALITY VLESS server) and on **macOS** (BPF, tested on a MacBook M1).
+> Linux is cross-compiled and not yet run there. `-mode forward` keeps the
+> phase-0 L2 forwarding for a quick connectivity check without a VPN.
 
 ## How it works
 
@@ -100,7 +100,7 @@ SOCKS5 inbound on a free loopback port; the relay dials that instead of
 | OS | Raw frames | Privileges |
 |---|---|---|
 | Windows | [Npcap](https://npcap.com/#download) — see "Npcap on Windows" below | Administrator, unless your Npcap setup admits other users (`lanbridge info` tells) |
-| macOS | built-in BPF | `sudo` |
+| macOS | built-in BPF (tested on a MacBook M1) | `sudo` |
 | Linux | built-in AF_PACKET | `sudo` |
 
 ### Npcap on Windows (raw frames)
@@ -197,9 +197,10 @@ what the targets' traffic will look like from outside.
 Ctrl+C stops the interception and restores the targets' caches.
 
 ```
-./start.sh                 # macOS / Linux (asks for sudo) and Git Bash on Windows
+sudo bash ./start.sh       # macOS / Linux (asks for sudo; on macOS run it through bash)
+bash ./start.sh            # Git Bash on Windows (sudo is not needed there)
 .\start.ps1                # Windows PowerShell; or double-click start.cmd
-./start.sh -for 60s        # extra arguments are passed to `lanbridge run`
+sudo bash ./start.sh -for 60s   # extra arguments are passed to `lanbridge run`
 ```
 
 ## Scope and safety
@@ -228,7 +229,7 @@ start.sh, start.ps1, start.cmd   launcher scripts (checks → scan → target �
 
 1. Daemon + GUI (device picker, live traffic, verification page), privileged helper.
 2. Guide (RU + EN), installers, CI.
-3. Test on macOS (BPF) and Linux (AF_PACKET) — the code compiles, it has not been run there yet.
+3. Test on Linux (AF_PACKET) — the code compiles, it has not been run there yet (macOS/BPF is tested on a MacBook M1).
 
 ## License / Лицензия
 
@@ -423,9 +424,10 @@ IPv6-роутера), `-interval`, `-stats`, `-for`, `-dry-run`.
 Ctrl+C останавливает перехват и восстанавливает кэши целей.
 
 ```
-./start.sh                 # macOS / Linux (запросит sudo) и Git Bash на Windows
+sudo bash ./start.sh       # macOS / Linux (запросит sudo; на macOS запускать через bash)
+bash ./start.sh            # Git Bash на Windows (sudo там не нужен)
 .\start.ps1                # PowerShell на Windows; или двойной клик по start.cmd
-./start.sh -for 60s        # дополнительные аргументы передаются в `lanbridge run`
+sudo bash ./start.sh -for 60s   # дополнительные аргументы передаются в `lanbridge run`
 ```
 
 **Использовать только в сети, которой вы владеете или администрируете.** Всё

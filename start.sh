@@ -2,10 +2,11 @@
 # lanbridge launcher: checks dependencies, scans the LAN, lets you pick the
 # targets and the route (VPN via SOCKS5, or plain forwarding), shows the plan
 # and starts the interception.
-# Any arguments are passed on to `lanbridge run`, e.g. `./start.sh -for 60s`.
+# Any arguments are passed on to `lanbridge run`, e.g. `sudo bash ./start.sh -for 60s`.
 #
-# macOS / Linux: run from a terminal, the script re-executes itself via sudo
-# (BPF / AF_PACKET need root). On Windows use start.ps1 or start.cmd.
+# macOS / Linux: run from a terminal as `sudo bash ./start.sh` (on macOS zsh,
+# call it through bash); the script also re-executes itself via sudo when run
+# without root (BPF / AF_PACKET need root). On Windows use start.ps1 or start.cmd.
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SOCKS="127.0.0.1:10808"
@@ -19,7 +20,7 @@ case "$(uname -s)" in
 Linux | Darwin)
 	if [ "$(id -u)" -ne 0 ]; then
 		if command -v sudo >/dev/null 2>&1; then
-			exec sudo -- "$0" "$@"
+			exec sudo -- bash "$0" "$@"
 		fi
 		say "Для перехвата кадров нужны права root: запустите скрипт через sudo."
 		exit 1

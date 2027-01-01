@@ -33,7 +33,7 @@ import (
 	"github.com/pifpafi4/lanbridge/internal/wire"
 )
 
-var version = "0.2.0-dev"
+var version = "0.2.0"
 
 const npcapHint = `Npcap is required on Windows for raw frames and may not be bundled with this program.
   1. Download the installer: https://npcap.com/#download
