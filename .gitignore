@@ -1,0 +1,15 @@
+# build output and binaries
+/bin/
+/dist/
+*.exe
+*.test
+*.prof
+
+# local configuration and secrets
+.env
+.env.*
+*.local
+
+# OS junk
+.DS_Store
+Thumbs.db
